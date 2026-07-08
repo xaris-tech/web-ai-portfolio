@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RANJO_VIDAD // AI Agentic Engineer</title>
+  <meta name="description" content="Portfolio of Ranjo B. Vidad — AI Agentic Engineer specializing in agentic AI, OCR pipelines, and n8n workflow automation." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Boot overlay (content typed by boot.ts) -->
+  <div id="boot-overlay" aria-hidden="true">
+    <div class="boot-inner">
+      <div id="boot-log"></div>
+      <div id="boot-progress-track"><div id="boot-progress"></div></div>
+      <div class="text-on-surface-variant text-[10px] mt-2 mono opacity-60">[ PRESS ANY KEY TO SKIP ]</div>
+    </div>
+  </div>
+
+  <!-- Background FX -->
+  <canvas id="bg-canvas"></canvas>
+  <div id="cursor-glow" style="opacity:0"></div>
+
+  <!-- TopNavBar -->
+  <nav id="top-nav" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-xs bg-background/80 backdrop-blur-md border-b border-outline-variant">
+    <a href="#home" class="text-label-md font-bold text-primary tracking-tighter mono">RANJO_VIDAD_v1.0</a>
+    <div class="hidden md:flex items-center gap-md text-label-md">
+      <a class="nav-link text-on-surface-variant hover:text-primary" href="#home">/home</a>
+      <a class="nav-link text-on-surface-variant hover:text-primary" href="#metrics">/metrics</a>
+      <a class="nav-link text-on-surface-variant hover:text-primary" href="#experience">/experience</a>
+      <a class="nav-link text-on-surface-variant hover:text-primary" href="#workflows">/workflows</a>
+      <a class="nav-link text-on-surface-variant hover:text-primary" href="#projects">/projects</a>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button id="nav-terminal-btn" aria-label="Jump to terminal" class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">terminal</button>
+      <div class="relative">
+        <button id="connect-btn" aria-expanded="false" aria-controls="comms-panel" class="bg-primary-container text-on-primary-container px-sm py-xs rounded-lg text-label-md font-bold hover:opacity-80 transition-opacity cursor-pointer">Connect</button>
+        <div id="comms-panel" hidden class="comms-panel absolute right-0 top-full mt-2 w-[300px] bg-surface-container-lowest/95 backdrop-blur border border-outline-variant rounded-lg mono overflow-hidden z-50">
+          <div class="px-sm py-xs border-b border-outline-variant text-primary font-bold tracking-widest text-[11px]">OPEN_COMMS</div>
+          <button class="comms-row" data-copy="ranjovidad@gmail.com">
+            <span class="text-accent-orange">&gt; EMAIL</span><span class="comms-value text-white/85">ranjovidad@gmail.com</span><span class="material-symbols-outlined comms-icon">content_copy</span>
+          </button>
+          <button class="comms-row" data-copy="+63 99 3659 0285">
+            <span class="text-accent-orange">&gt; PHONE</span><span class="comms-value text-white/85">+63 99 3659 0285</span><span class="material-symbols-outlined comms-icon">content_copy</span>
+          </button>
+          <a class="comms-row" href="https://github.com/xaris-tech" target="_blank" rel="noopener">
+            <span class="text-accent-orange">&gt; GITHUB</span><span class="comms-value text-white/85">xaris-tech</span><span class="material-symbols-outlined comms-icon">open_in_new</span>
+          </a>
+          <a class="comms-row" href="https://linkedin.com/in/ranjo-vidad" target="_blank" rel="noopener">
+            <span class="text-accent-orange">&gt; LINKEDIN</span><span class="comms-value text-white/85">ranjo-vidad</span><span class="material-symbols-outlined comms-icon">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-20 min-h-screen relative z-10">
+    <!-- Hero & Terminal Section -->
+    <section id="home" class="px-gutter md:px-margin-desktop py-xl relative scroll-mt-20">
+      <div class="max-w-6xl mx-auto relative">
+        <!-- Floating operator badge — replace photo at public/profile.jpg -->
+        <div id="operator-badge" class="reveal relative md:absolute md:top-2 md:right-0 z-30 w-[210px] mx-auto md:mx-0 mb-lg md:mb-0">
+          <div class="badge-parallax">
+          <div class="badge-tilt rounded-lg overflow-hidden border border-outline-variant border-t-4 border-t-accent-orange">
+            <div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between mono text-[9px] text-primary font-bold">
+              <span>OPERATOR_CARD</span><span class="text-on-surface-variant">#0001</span>
+            </div>
+            <div class="p-3 flex flex-col items-center gap-2">
+              <div class="relative">
+                <img id="badge-photo" src="/id-photos/photo-01.jpg" alt="Ranjo B. Vidad" class="w-[110px] h-[132px] object-cover border border-primary-container" />
+                <span id="badge-photo-counter" class="absolute bottom-0.5 right-0.5 bg-surface-container-lowest/80 px-1 text-[8px] mono text-primary">1/8</span>
+              </div>
+              <div class="text-center mono">
+                <div class="text-white text-[13px] font-bold tracking-wide">RANJO VIDAD</div>
+                <div class="text-on-surface-variant text-[9px] tracking-widest">AI AGENTIC ENGINEER</div>
+              </div>
+              <div class="badge-barcode w-full h-6"></div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="mb-lg">
+          <div class="reveal inline-block px-2 py-0.5 bg-accent-orange text-on-primary-fixed text-[10px] font-bold mono mb-4 badge-pulse">XARIS SOLUTIONS // AI FOUNDER</div>
+          <h1 class="flex flex-col gap-0 geist uppercase tracking-tighter leading-[0.85]">
+            <span data-scramble class="reveal text-headline-xl md:text-[80px] font-bold text-on-surface">RANJO_</span>
+            <span data-scramble class="reveal text-headline-xl md:text-[80px] font-bold text-accent-orange">VIDAD</span>
+          </h1>
+          <div class="reveal flex items-center gap-x-4 mt-4">
+            <span class="text-primary-container text-headline-md md:text-[32px] mono"><span id="role-typewriter">AI_AGENTIC_ENGINEER</span><span class="cursor-blink"></span></span>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal -->
+        <div id="terminal" class="reveal terminal-window rounded-lg overflow-hidden relative border-circuit">
+          <div class="scanline"></div>
+          <div class="bg-surface-container-highest px-sm py-2 flex items-center justify-between border-b border-outline-variant">
+            <div class="flex gap-2">
+              <div class="w-3 h-3 rounded-full bg-error"></div>
+              <div class="w-3 h-3 rounded-full bg-secondary"></div>
+              <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+            </div>
+            <div class="text-[10px] mono text-on-surface-variant">bash — 120×45</div>
+            <div class="w-12"></div>
+          </div>
+          <div id="terminal-body" class="p-md mono text-[13px] leading-relaxed text-primary/90 h-[380px] overflow-y-auto cursor-text">
+            <div id="terminal-output"></div>
+            <div id="terminal-input-line" class="flex items-center gap-2 pt-1" hidden>
+              <span class="text-primary-container whitespace-nowrap">ranjo@core:~#</span>
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section id="metrics" class="px-gutter md:px-margin-desktop py-lg bg-surface-container-low/80 scroll-mt-20">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+        <div data-metric="products" role="button" tabindex="0" aria-expanded="false" class="reveal metric-card group cursor-pointer p-md border-circuit bg-surface-container flex flex-col gap-xs">
+          <div class="metric-label text-label-sm text-on-surface-variant mono flex items-center justify-between uppercase">AI Products Shipped <span class="material-symbols-outlined text-[14px]">rocket_launch</span></div>
+          <div class="text-headline-md text-primary geist"><span data-count="6">0</span> Deployed</div>
+          <div class="w-full h-1 bg-surface-variant mt-2"><div data-bar="90" class="h-full bg-primary w-0"></div></div>
+          <div class="metric-hint text-[9px] mono text-primary/70 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">[ CLICK TO EXPAND ]</div>
+        </div>
+        <div data-metric="certs" role="button" tabindex="0" aria-expanded="false" class="reveal metric-card group cursor-pointer p-md border-circuit bg-surface-container flex flex-col gap-xs">
+          <div class="metric-label text-label-sm text-on-surface-variant mono flex items-center justify-between uppercase">Certifications <span class="material-symbols-outlined text-[14px]">workspace_premium</span></div>
+          <div class="text-headline-md text-accent-orange geist"><span data-count="7">0</span> Earned</div>
+          <div class="w-full h-1 bg-surface-variant mt-2"><div data-bar="88" class="h-full bg-accent-orange w-0"></div></div>
+          <div class="metric-hint text-[9px] mono text-accent-orange/70 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">[ CLICK TO EXPAND ]</div>
+        </div>
+        <div data-metric="tools" role="button" tabindex="0" aria-expanded="false" class="reveal metric-card group cursor-pointer p-md border-circuit bg-surface-container flex flex-col gap-xs">
+          <div class="metric-label text-label-sm text-on-surface-variant mono flex items-center justify-between uppercase">AI Tools in Stack <span class="material-symbols-outlined text-[14px]">construction</span></div>
+          <div class="text-headline-md text-primary-container geist"><span data-count="7">0</span>+ Mastered</div>
+          <div class="w-full h-1 bg-surface-variant mt-2"><div data-bar="90" class="h-full bg-primary-container w-0"></div></div>
+          <div class="metric-hint text-[9px] mono text-primary/70 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">[ CLICK TO EXPAND ]</div>
+        </div>
+        <div data-metric="stack" role="button" tabindex="0" aria-expanded="false" class="reveal metric-card group cursor-pointer p-md border-circuit bg-surface-container flex flex-col gap-xs">
+          <div class="metric-label text-label-sm text-on-surface-variant mono flex items-center justify-between uppercase">Tech Stack <span class="material-symbols-outlined text-[14px]">stacks</span></div>
+          <div class="text-headline-md text-tertiary geist"><span data-count="20">0</span>+ Technologies</div>
+          <div class="w-full h-1 bg-surface-variant mt-2"><div data-bar="85" class="h-full bg-tertiary w-0"></div></div>
+          <div class="metric-hint text-[9px] mono text-tertiary/70 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">[ CLICK TO EXPAND ]</div>
+        </div>
+      </div>
+      <div id="metric-drawer" class="max-w-6xl mx-auto overflow-hidden" style="height:0">
+        <div id="metric-drawer-inner" class="terminal-window rounded-lg overflow-hidden border-circuit relative mt-md">
+          <div class="scanline"></div>
+          <div class="bg-surface-container-highest px-sm py-2 flex items-center justify-between border-b border-outline-variant">
+            <div class="flex gap-2">
+              <div class="w-3 h-3 rounded-full bg-error"></div>
+              <div class="w-3 h-3 rounded-full bg-secondary"></div>
+              <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+            </div>
+            <div id="metric-drawer-title" class="text-[10px] mono text-on-surface-variant"></div>
+            <button id="metric-drawer-close" aria-label="Collapse details" class="material-symbols-outlined text-on-surface-variant hover:text-primary text-[18px] cursor-pointer">close</button>
+          </div>
+          <div id="metric-drawer-body" class="p-md mono text-[13px] leading-relaxed text-primary/90"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="px-gutter md:px-margin-desktop py-xl scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-lg">
+          <div class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] rounded-full mono mb-sm uppercase">Career History</div>
+          <h2 data-decrypt class="text-headline-lg font-bold text-white geist uppercase tracking-tighter">/EXPERIENCE_LOG</h2>
+          <p class="text-on-surface-variant text-body-md mt-1">Every role committed to the main branch</p>
+        </div>
+
+        <div class="reveal terminal-window rounded-lg overflow-hidden border-circuit relative">
+          <div class="scanline"></div>
+          <div class="bg-surface-container-highest px-sm py-2 flex items-center justify-between border-b border-outline-variant">
+            <div class="flex gap-2">
+              <div class="w-3 h-3 rounded-full bg-error"></div>
+              <div class="w-3 h-3 rounded-full bg-secondary"></div>
+              <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+            </div>
+            <div class="text-[10px] mono text-on-surface-variant">git — career.git</div>
+            <div class="w-12"></div>
+          </div>
+
+          <div class="p-md md:p-lg mono text-[12px] md:text-[13px] leading-relaxed">
+            <p class="mb-md"><span class="text-primary-container">ranjo@core:~#</span> <span class="text-white">git log --graph --career</span></p>
+
+            <div class="relative pl-16">
+              <div id="exp-line" class="absolute left-[7px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-accent-orange via-primary-container to-outline-variant"></div>
+
+              <!-- XARIS (HEAD) -->
+              <div class="commit reveal relative mb-lg">
+                <span class="commit-dot commit-dot-head"></span>
+                <div class="exp-card exp-card-head">
+                  <h3 class="text-white font-bold geist uppercase tracking-tight text-[15px] md:text-[16px] leading-snug">Founder-in-progress — XARIS</h3>
+                  <div class="flex flex-wrap items-center gap-x-sm gap-y-1 mt-1.5">
+                    <span class="text-primary text-[12px] font-bold">XARIS SOLUTIONS</span>
+                    <span class="exp-date">ONGOING</span>
+                    <span class="exp-tag-incubating">INCUBATING</span>
+                  </div>
+                  <div class="exp-divider"></div>
+                  <ul class="exp-bullets">
+                    <li>building toward founding an agentic AI automation company</li>
+                    <li>venture module detected in terminal — type <span class="text-white">'xaris'</span></li>
+                  </ul>
+                  <p class="exp-meta">xar1s00 · HEAD → main</p>
+                </div>
+              </div>
+
+              <!-- Wizy SW Engineer -->
+              <div class="commit reveal relative mb-lg">
+                <span class="commit-dot"></span>
+                <div class="exp-card">
+                  <h3 class="text-white font-bold geist uppercase tracking-tight text-[15px] md:text-[16px] leading-snug">Software Engineer — Custom Services &amp; R&amp;D in Agentic AI</h3>
+                  <div class="flex flex-wrap items-center gap-x-sm gap-y-1 mt-1.5">
+                    <span class="text-primary text-[12px] font-bold">Wizy Software Labs Inc.</span>
+                    <span class="exp-date">APR 2026 → PRESENT</span>
+                  </div>
+                  <div class="exp-divider"></div>
+                  <ul class="exp-bullets">
+                    <li>custom services engineering &amp; agentic AI research and development</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-xs mt-2">
+                    <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">AGENTIC AI</span>
+                    <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">R&amp;D</span>
+                    <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">CUSTOM SERVICES</span>
+                  </div>
+                  <p class="exp-meta">a4f2c91 · main · tag: NOW</p>
+                </div>
+              </div>
+
+              <!-- Merge: volunteer branch folds into main -->
+              <div class="volunteer-branch relative">
+                <span class="branch-curve-top"></span>
+                <span class="branch-line"></span>
+                <span class="branch-curve-bottom"></span>
+
+                <div class="commit reveal relative mb-lg">
+                  <span class="commit-dot commit-dot-merge"></span>
+                  <p class="text-[11px]"><span class="text-accent-orange">merge: volunteer → main</span> <span class="text-on-surface-variant/50">· m3rg3d1</span></p>
+                  <p class="text-primary/70 text-[12px] mt-0.5">church automation systems merged into professional skill set</p>
+                </div>
+
+                <!-- Volunteer branch commit (offset lane) -->
+                <div class="commit reveal relative mb-lg">
+                  <span class="commit-dot commit-dot-branch"></span>
+                  <div class="exp-card exp-card-branch">
+                    <h3 class="text-white font-bold geist uppercase tracking-tight text-[15px] md:text-[16px] leading-snug">Stage Manager &amp; Systems Developer <span class="text-tertiary normal-case font-normal text-[12px]">(volunteer)</span></h3>
+                    <div class="flex flex-wrap items-center gap-x-sm gap-y-1 mt-1.5">
+                      <span class="text-primary text-[12px] font-bold">Church of God Dasmariñas</span>
+                      <span class="exp-date">ONGOING</span>
+                    </div>
+                    <div class="exp-divider"></div>
+                    <ul class="exp-bullets">
+                      <li>stage management — coordinating live services &amp; production flow</li>
+                      <li><span class="text-white">automating the weekly service routine</span> (scheduling, cues, coordination)</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-xs mt-2">
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">PRODUCTION</span>
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">FLUTTER</span>
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">GOOGLE APIS</span>
+                    </div>
+                    <p class="exp-meta">c0gd777 · branch: volunteer</p>
+                  </div>
+                </div>
+
+                <!-- Wizy Intern (main lane, branch passes alongside) -->
+                <div class="commit reveal relative mb-lg">
+                  <span class="commit-dot"></span>
+                  <div class="exp-card">
+                    <h3 class="text-white font-bold geist uppercase tracking-tight text-[15px] md:text-[16px] leading-snug">AI Research &amp; Development Intern</h3>
+                    <div class="flex flex-wrap items-center gap-x-sm gap-y-1 mt-1.5">
+                      <span class="text-primary text-[12px] font-bold">Wizy Software Labs Inc.</span>
+                      <span class="exp-date">JUN 2025 → SEP 2025</span>
+                    </div>
+                    <div class="exp-divider"></div>
+                    <ul class="exp-bullets">
+                      <li>Flask REST API summarizing <span class="text-white">water meter readings</span></li>
+                      <li>n8n AI workflow generating <span class="text-white">synthetic datasets</span> for water meter scanner</li>
+                      <li>researched <span class="text-white">Gemini Nano Banana &amp; Gemma</span> use cases for field operations</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-xs mt-2">
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">FLASK</span>
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">N8N</span>
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">GEMINI</span>
+                      <span class="px-2 py-0.5 bg-surface-container-highest text-[10px] text-on-surface-variant">GEMMA</span>
+                    </div>
+                    <p class="exp-meta">8b31e07 · main · tag: v2025.06</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Education root -->
+              <div class="commit reveal relative">
+                <span class="commit-dot"></span>
+                <div class="exp-card">
+                  <h3 class="text-white font-bold geist uppercase tracking-tight text-[15px] md:text-[16px] leading-snug">BS Computer Engineering</h3>
+                  <div class="flex flex-wrap items-center gap-x-sm gap-y-1 mt-1.5">
+                    <span class="text-primary text-[12px] font-bold">Cavite State University — Indang, Cavite</span>
+                    <span class="exp-date">SEP 2022 → SEP 2026</span>
+                  </div>
+                  <div class="exp-divider"></div>
+                  <ul class="exp-bullets">
+                    <li>initial commit — where the automation obsession began</li>
+                    <li class="exp-bullet-fork">branch <span class="text-white">'volunteer'</span> forked from here</li>
+                  </ul>
+                  <p class="exp-meta">1a00000 · root · tag: v2022.09</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflows" class="px-gutter md:px-margin-desktop py-xl scroll-mt-20">
+      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-xl">
+        <div class="lg:w-1/2">
+          <div class="reveal inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] rounded-full mono mb-sm uppercase">Automation Flow</div>
+          <h2 data-decrypt class="reveal text-headline-lg mb-md geist">Intelligent Node Workflows</h2>
+          <p class="reveal text-body-lg text-on-surface-variant mb-lg leading-relaxed">
+            Actual n8n workflows from my automation practice — rendered from their real exports (sanitized). Lyrics-to-techscript generation for production directors, weekly incident-report rollups across 4 locations, and auto-scored lead intake for XARIS.
+          </p>
+          <ul class="space-y-sm mono text-label-md">
+            <li class="reveal flex items-center gap-sm text-primary"><span class="material-symbols-outlined text-[18px]">verified</span> Techscript Automation — lyrics → production cue rows</li>
+            <li class="reveal flex items-center gap-sm text-primary"><span class="material-symbols-outlined text-[18px]">verified</span> Weekly IR Summary — incidents grouped by location</li>
+            <li class="reveal flex items-center gap-sm text-primary"><span class="material-symbols-outlined text-[18px]">verified</span> Lead Intake Scoring — 0–100 score + tier writeback</li>
+          </ul>
+          <button data-wf-execute class="reveal mt-lg px-sm py-xs bg-accent-orange text-white rounded-lg text-label-md font-bold flex items-center gap-xs hover:opacity-90 transition-opacity cursor-pointer">
+            <span class="material-symbols-outlined">play_arrow</span> Execute Workflow
+          </button>
+        </div>
+        <div class="lg:w-1/2 w-full reveal">
+          <div class="flex flex-wrap gap-xs mb-xs mono text-[11px]" role="tablist" aria-label="Select workflow">
+            <button data-wf-tab="techscript-automation" class="wf-tab wf-tab-active" role="tab">techscript-automation</button>
+            <button data-wf-tab="weekly-ir-summary" class="wf-tab" role="tab">weekly-ir-summary</button>
+            <button data-wf-tab="lead-scoring" class="wf-tab" role="tab">lead-scoring</button>
+          </div>
+          <div class="wf-canvas h-[400px] relative terminal-window rounded-xl overflow-hidden border-circuit flex items-center justify-center">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(138,235,255,0.05),transparent)]"></div>
+            <svg id="wf-svg" class="z-10 select-none w-full max-w-[520px]" height="300" viewBox="0 0 440 300" role="img"></svg>
+            <div id="wf-tooltip" class="absolute hidden bg-surface-container-highest border border-outline-variant rounded-lg px-3 py-2 text-[10px] mono text-on-surface-variant pointer-events-none z-20"></div>
+          </div>
+          <div id="wf-log" class="mt-xs h-[90px] overflow-y-auto terminal-window rounded-lg p-xs mono text-[11px] leading-relaxed text-on-surface-variant">
+            <p class="opacity-60">[ techscript-automation idle — press EXECUTE WORKFLOW to run ]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Registry -->
+    <section id="projects" class="px-gutter md:px-margin-desktop py-xl bg-surface-container-lowest/80 scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-md">
+          <div class="reveal">
+            <h2 data-decrypt class="text-headline-lg font-bold text-white geist uppercase tracking-tighter">/PROJECT_REGISTRY</h2>
+            <p class="text-on-surface-variant text-body-md mt-1">Active deployments and architectural snapshots</p>
+          </div>
+          <a href="https://github.com/xaris-tech" target="_blank" rel="noopener" class="reveal px-sm py-2 border border-accent-orange text-accent-orange text-label-md font-bold hover:bg-accent-orange/10 transition-colors uppercase">View GitHub</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0001</span>
+              <span class="material-symbols-outlined text-accent-orange">receipt_long</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">Liquidation_<wbr />Scanner</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">Mobile OCR receipt recognition with AI parser for auditing and review — exports to PDF/Excel with analytics graphs and summaries.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">FLUTTER</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">OCR</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">AI</span>
+            </div>
+            <a href="https://github.com/xaris-tech/liquidation-scanner" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0002</span>
+              <span class="material-symbols-outlined text-primary">forum</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">Ministry_Connect</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">OCR for physical forms with AI handwriting recognition — auto-logs to Google Sheets and sends user-approved follow-ups via Facebook &amp; SMS.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">FLUTTER</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">OCR</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">GOOGLE_APIS</span>
+            </div>
+            <a href="https://github.com/xaris-tech/ministry-connect" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0003</span>
+              <span class="material-symbols-outlined text-accent-orange">shopping_cart</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">Compare_Cart</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">AI marketing tool — scrapes Amazon products, generates SEO titles and descriptions, and compares prices and reviews against competitors.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">PYTHON</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">VITE</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">REACT</span>
+            </div>
+            <a href="https://github.com/xaris-tech/compare-cart" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0004</span>
+              <span class="material-symbols-outlined text-primary">travel_explore</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">JobHunter_Agent</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">AI job-search agent — scrapes OnlineJobs.ph via Playwright, parses resumes, ranks matches with relevance scoring, and generates personalized cover letters.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">AI_AGENT</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">PLAYWRIGHT</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">LLM</span>
+            </div>
+            <a href="https://github.com/xaris-tech/jobhunter-agent" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0005</span>
+              <span class="material-symbols-outlined text-accent-orange">wb_twilight</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">Daily_Brief_Agent</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">AI agent built with Google ADK — fetches Slack mentions, Gmail, and Calendar overnight and delivers a single morning summary before the day starts.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">GOOGLE_ADK</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">PYTHON</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">GOOGLE_APIS</span>
+            </div>
+            <a href="https://github.com/xaris-tech/daily-brief-agent" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="reveal project-card bg-surface-container-low border border-outline-variant border-r-2 border-r-accent-orange p-md flex flex-col gap-md">
+            <div class="flex justify-between items-start">
+              <span class="depl-id px-2 py-1 bg-surface-container-highest text-[10px] mono text-primary font-bold">DEPL_ID: 0006</span>
+              <span class="material-symbols-outlined text-primary">inventory_2</span>
+            </div>
+            <div>
+              <h3 class="text-[20px] leading-7 font-bold text-white geist uppercase mb-2 [overflow-wrap:break-word]">Swift_Shelf</h3>
+              <p class="text-on-surface-variant text-body-md leading-relaxed">AI-driven inventory &amp; trend predictor — FastAPI backend forecasting stock movement and surfacing product trends for restocking decisions.</p>
+            </div>
+            <div class="flex flex-wrap gap-xs mt-auto">
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">FASTAPI</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">PYTHON</span>
+              <span class="tag-chip px-2 py-0.5 bg-surface-container-highest text-[10px] mono text-on-surface-variant">AI</span>
+            </div>
+            <a href="https://github.com/xaris-tech/swift-shelf" target="_blank" rel="noopener" class="w-full bg-accent-orange text-on-primary-fixed py-sm font-bold text-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+              VIEW_PROJECT <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full py-md px-gutter flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-low border-t border-outline-variant">
+      <div class="text-label-sm font-bold text-on-surface mono">© 2026 RANJO_VIDAD // ALL_RIGHTS_RESERVED</div>
+      <div class="flex gap-md text-label-sm">
+        <a class="text-on-surface-variant hover:text-primary transition-colors hover:underline decoration-primary decoration-2" href="https://github.com/xaris-tech" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors hover:underline decoration-primary decoration-2" href="https://linkedin.com/in/ranjo-vidad" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors hover:underline decoration-primary decoration-2" href="mailto:ranjovidad@gmail.com">Email</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

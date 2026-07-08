@@ -1,0 +1,209 @@
+{
+  "name": "Lead Intake Scoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "REDACTED",
+      "name": "Manual Demo Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "event": "rowAdded",
+        "documentId": "REDACTED",
+        "sheetName": "Leads"
+      },
+      "id": "REDACTED",
+      "name": "Live Lead Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": "REDACTED",
+        "sheetName": "Leads"
+      },
+      "id": "REDACTED",
+      "name": "Read Leads For Demo",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "weightBudgetHigh",
+              "type": "number",
+              "value": 40
+            },
+            {
+              "name": "weightSourceReferral",
+              "type": "number",
+              "value": 25
+            },
+            {
+              "name": "weightInterestAutomation",
+              "type": "number",
+              "value": 20
+            }
+          ]
+        }
+      },
+      "id": "REDACTED",
+      "name": "Scoring Weights",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// budget + source + interest weights -> 0-100 score + tier\nreturn scoreLead($json);"
+      },
+      "id": "REDACTED",
+      "name": "Calculate Lead Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "score"
+            },
+            {
+              "name": "tier"
+            },
+            {
+              "name": "scoredAt"
+            }
+          ]
+        }
+      },
+      "id": "REDACTED",
+      "name": "Prepare Sheet Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": "REDACTED",
+        "sheetName": "Leads"
+      },
+      "id": "REDACTED",
+      "name": "Update Lead Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1600,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Demo Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Leads For Demo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Lead Trigger": {
+      "main": [
+        [
+          {
+            "node": "Scoring Weights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads For Demo": {
+      "main": [
+        [
+          {
+            "node": "Scoring Weights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scoring Weights": {
+      "main": [
+        [
+          {
+            "node": "Calculate Lead Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Lead Score": {
+      "main": [
+        [
+          {
+            "node": "Prepare Sheet Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Sheet Update": {
+      "main": [
+        [
+          {
+            "node": "Update Lead Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "REDACTED",
+  "meta": {
+    "instanceId": "REDACTED"
+  },
+  "id": "REDACTED",
+  "tags": []
+}
